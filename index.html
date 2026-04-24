@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nawal Sarwar - Bansk Beauty Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@300;400;600;700;900&family=Poppins:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #2D2D2D;
+    --gold: #C9A84C;
+    --sage: #7B9E87;
+    --offwhite: #F8F6F1;
+    --lightgray: #EFEFEF;
+    --byoma-orange: #FF6B35;
+    --byoma-blue: #00B4D8;
+    --byoma-cream: #FFF8F0;
+    --amika-yellow: #F7C948;
+    --amika-teal: #2CBAB4;
+    --amika-pink: #F0698A;
+    --ethique-green: #6B8F5E;
+    --ethique-kraft: #C4A882;
+    --ethique-sage: #A8B89A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--offwhite);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── PAGE ROUTING ─── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── GLOBAL NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(248,246,241,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,45,45,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; letter-spacing: 0.04em;
+    color: var(--charcoal); cursor: pointer;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-back {
+    display: none;
+    align-items: center; gap: 8px;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--charcoal); cursor: pointer; font-weight: 600;
+    background: none; border: none; font-family: 'Poppins', sans-serif;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--gold); }
+  .nav-back.visible { display: flex; }
+  .nav-back svg { width: 14px; height: 14px; }
+
+  /* ─── HOME PAGE ─── */
+  #home {
+    background: var(--offwhite);
+  }
+
+  .hero {
+    padding: 160px 48px 80px;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  }
+  .hero-text {}
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1; font-weight: 900;
+    color: var(--charcoal); margin-bottom: 24px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1rem; line-height: 1.7; color: #666;
+    max-width: 420px; margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--charcoal); font-weight: 700;
+    border-bottom: 2px solid var(--gold); padding-bottom: 4px;
+    cursor: pointer; transition: color 0.2s;
+    background: none; border-top: none; border-left: none; border-right: none;
+    font-family: 'Poppins', sans-serif;
+  }
+  .hero-cta:hover { color: var(--gold); }
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .hero-swatch {
+    height: 120px; border-radius: 12px;
+    display: flex; align-items: flex-end; padding: 14px;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: white;
+  }
+  .swatch-byoma { background: linear-gradient(135deg, #FF6B35, #FF9A00); }
+  .swatch-amika { background: linear-gradient(135deg, #2CBAB4, #F7C948); }
+  .swatch-ethique { background: linear-gradient(135deg, #6B8F5E, #A8B89A); grid-column: span 2; height: 80px; }
+
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #999; font-weight: 600; margin-bottom: 16px;
+  }
+  .divider { width: 48px; height: 2px; background: var(--gold); margin-bottom: 56px; }
+
+  /* ─── PROJECTS GRID ─── */
+  .projects-section {
+    padding: 0 48px 120px;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .projects-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px;
+  }
+
+  .project-card {
+    border-radius: 20px; overflow: hidden;
+    cursor: pointer; position: relative;
+    transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s;
+    background: white;
+  }
+  .project-card:hover { transform: translateY(-8px); box-shadow: 0 32px 64px rgba(0,0,0,0.12); }
+
+  .card-visual {
+    height: 240px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* BYOMA card */
+  .card-byoma .card-visual {
+    background: #FF6B35;
+  }
+  .card-byoma .card-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,154,0,0.6), transparent 60%),
+                radial-gradient(circle at 20% 80%, rgba(0,180,216,0.3), transparent 50%);
+  }
+  .card-byoma-bottle {
+    width: 72px; height: 110px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 8px 8px 14px 14px;
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .card-byoma-bottle::before {
+    content: ''; position: absolute; top: -12px;
+    width: 28px; height: 14px;
+    background: rgba(255,255,255,0.95); border-radius: 4px 4px 0 0;
+  }
+  .bottle-label {
+    font-size: 0.5rem; font-weight: 900; color: #FF6B35;
+    letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding: 0 6px;
+  }
+
+  /* AMIKA card */
+  .card-amika .card-visual {
+    background: #1a1a2e;
+    overflow: hidden;
+  }
+  .card-amika .card-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(247,201,72,0.15) 0%, transparent 70%);
+  }
+  .wavy-bg {
+    position: absolute; inset: 0;
+    background-image: 
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 8px,
+        rgba(240,105,138,0.12) 8px,
+        rgba(240,105,138,0.12) 10px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 8px,
+        rgba(44,186,180,0.1) 8px,
+        rgba(44,186,180,0.1) 10px
+      );
+  }
+  .amika-bottles {
+    position: relative; z-index: 2;
+    display: flex; gap: 10px; align-items: flex-end;
+  }
+  .amika-bottle {
+    border-radius: 50px 50px 10px 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ab1 { width: 44px; height: 90px; background: var(--amika-yellow); }
+  .ab2 { width: 44px; height: 110px; background: var(--amika-pink); }
+  .ab3 { width: 44px; height: 80px; background: var(--amika-teal); }
+
+  /* ETHIQUE card */
+  .card-ethique .card-visual {
+    background: #2F3B2A;
+  }
+  .card-ethique .card-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(196,168,130,0.3), transparent 60%);
+  }
+  .ethique-bar {
+    position: relative; z-index: 2;
+    width: 88px; height: 56px;
+    background: var(--ethique-kraft);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    transform: rotate(-8deg);
+  }
+  .ethique-bar-label {
+    font-size: 0.48rem; font-weight: 700; color: #2F3B2A;
+    letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+    transform: rotate(8deg);
+  }
+
+  .card-content { padding: 24px 28px 28px; }
+  .card-number {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #aaa; font-weight: 700; margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .card-byoma .card-title { color: #FF6B35; }
+  .card-amika .card-title { color: var(--amika-teal); }
+  .card-ethique .card-title { color: var(--ethique-green); }
+
+  .card-sub { font-size: 0.82rem; color: #777; line-height: 1.6; margin-bottom: 20px; }
+
+  .card-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+  }
+  .tag-byoma { background: rgba(255,107,53,0.1); color: #FF6B35; }
+  .tag-amika { background: rgba(44,186,180,0.1); color: var(--amika-teal); }
+  .tag-ethique { background: rgba(107,143,94,0.1); color: var(--ethique-green); }
+
+  .card-arrow {
+    margin-top: 20px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+    opacity: 0; transition: opacity 0.2s; color: inherit;
+  }
+  .card-byoma .card-arrow { color: #FF6B35; }
+  .card-amika .card-arrow { color: var(--amika-teal); }
+  .card-ethique .card-arrow { color: var(--ethique-green); }
+  .project-card:hover .card-arrow { opacity: 1; }
+
+  /* ─── STAR FOOTER (home) ─── */
+  .home-footer {
+    padding: 48px;
+    border-top: 1px solid rgba(45,45,45,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; color: var(--charcoal);
+  }
+  .footer-contact {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #999; font-weight: 500;
+  }
+
+  /* ══════════════════════════════════════
+     BYOMA PAGE
+  ══════════════════════════════════════ */
+  #byoma {
+    background: var(--byoma-cream);
+  }
+  .byoma-hero {
+    padding: 120px 64px 80px;
+    background: #FF6B35;
+    position: relative; overflow: hidden;
+  }
+  .byoma-hero::before {
+    content: 'BYOMA'; 
+    position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18rem; font-weight: 900; color: rgba(255,255,255,0.07);
+    letter-spacing: -0.05em; pointer-events: none;
+    white-space: nowrap;
+  }
+  .byoma-hero-content { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .byoma-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); font-weight: 600; margin-bottom: 16px;
+  }
+  .byoma-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900; color: white; line-height: 1.05; margin-bottom: 20px;
+  }
+  .byoma-hook {
+    font-size: 1.1rem; color: rgba(255,255,255,0.85);
+    max-width: 560px; line-height: 1.6; font-weight: 300;
+  }
+  .byoma-hook strong { font-weight: 700; color: white; }
+
+  .byoma-body { max-width: 1100px; margin: 0 auto; padding: 72px 64px; }
+
+  .star-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 64px;
+  }
+  .star-card {
+    background: white; border-radius: 16px; padding: 32px;
+    border-left: 4px solid #FF6B35;
+  }
+  .star-letter {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem; font-weight: 900; color: rgba(255,107,53,0.12);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .star-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #FF6B35; margin-bottom: 12px;
+  }
+  .star-text { font-size: 0.88rem; line-height: 1.7; color: #555; }
+  .star-text strong { color: var(--charcoal); font-weight: 600; }
+
+  .byoma-section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem; font-weight: 900; color: var(--charcoal);
+    margin-bottom: 24px; letter-spacing: -0.02em;
+  }
+  .byoma-section-title span { color: #FF6B35; }
+
+  .research-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 48px;
+  }
+  .research-stat {
+    background: white; border-radius: 12px; padding: 24px;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem; font-weight: 900; color: #FF6B35;
+    line-height: 1; margin-bottom: 8px;
+  }
+  .stat-label { font-size: 0.8rem; color: #777; line-height: 1.4; }
+
+  .audience-compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 48px;
+  }
+  .audience-card {
+    background: white; border-radius: 12px; padding: 28px;
+  }
+  .audience-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .audience-card:first-child .audience-brand { color: #FF6B35; }
+  .audience-card:last-child .audience-brand { color: #555; }
+  .audience-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem; font-weight: 800; margin-bottom: 14px;
+    color: var(--charcoal);
+  }
+  .audience-list { list-style: none; }
+  .audience-list li {
+    font-size: 0.82rem; color: #666; padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0; line-height: 1.5;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .audience-list li::before { content: '—'; color: #FF6B35; flex-shrink: 0; font-weight: 700; }
+
+  .hook-box {
+    background: #FF6B35; border-radius: 16px; padding: 40px;
+    text-align: center; margin-bottom: 48px;
+  }
+  .hook-label {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6); font-weight: 700; margin-bottom: 14px;
+  }
+  .hook-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 900; color: white; line-height: 1.3;
+  }
+
+  .visual-strategy {
+    background: white; border-radius: 16px; padding: 32px; margin-bottom: 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+  }
+  .bottle-mockup {
+    display: flex; justify-content: center; align-items: center;
+    gap: 20px; padding: 32px;
+    background: var(--byoma-cream); border-radius: 12px;
+  }
+  .mockup-bottle {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .bottle-shape {
+    width: 56px; height: 110px; background: #FF6B35;
+    border-radius: 8px 8px 14px 14px; position: relative;
+    box-shadow: 6px 6px 0 rgba(255,107,53,0.25);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px;
+  }
+  .bottle-shape::before {
+    content: ''; position: absolute; top: -10px;
+    width: 22px; height: 12px;
+    background: #FF6B35; border-radius: 3px 3px 0 0;
+  }
+  .bottle-shape-big {
+    width: 80px; height: 160px; background: #FF6B35;
+    border-radius: 8px 8px 16px 16px; position: relative;
+    box-shadow: 8px 8px 0 rgba(255,107,53,0.25);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px;
+  }
+  .bottle-shape-big::before {
+    content: ''; position: absolute; top: -12px;
+    width: 30px; height: 14px;
+    background: #FF6B35; border-radius: 3px 3px 0 0;
+  }
+  .bottle-label-small { font-size: 0.38rem; font-weight: 900; color: white; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding: 0 4px; }
+  .bottle-caption { font-size: 0.65rem; color: #999; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+  .arrow-between { font-size: 1.5rem; color: #ccc; align-self: center; }
+  .visual-notes h4 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 800; margin-bottom: 16px; color: var(--charcoal); }
+  .visual-notes ul { list-style: none; }
+  .visual-notes ul li { font-size: 0.85rem; color: #666; padding: 8px 0; border-bottom: 1px solid #f0f0f0; display: flex; gap: 10px; }
+  .visual-notes ul li::before { content: '●'; color: #FF6B35; font-size: 0.5rem; padding-top: 6px; flex-shrink: 0; }
+
+  /* ══════════════════════════════════════
+     AMIKA PAGE
+  ══════════════════════════════════════ */
+  #amika {
+    background: #0F1020;
+  }
+  .amika-hero {
+    padding: 120px 64px 80px;
+    background: linear-gradient(135deg, #1a1a3a 0%, #0F1020 100%);
+    position: relative; overflow: hidden;
+  }
+  .amika-hero-pattern {
+    position: absolute; inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(247,201,72,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(240,105,138,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(44,186,180,0.12) 0%, transparent 40%);
+  }
+  .amika-wavy {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      -45deg, transparent, transparent 20px,
+      #F7C948 20px, #F7C948 22px
+    );
+  }
+  .amika-hero-content { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .amika-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--amika-yellow); font-weight: 700; margin-bottom: 16px;
+  }
+  .amika-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900; color: white; line-height: 1.05; margin-bottom: 20px;
+  }
+  .amika-title em { font-style: italic; color: var(--amika-yellow); }
+  .amika-hook-text {
+    font-size: 1.05rem; color: rgba(255,255,255,0.7);
+    max-width: 520px; line-height: 1.7;
+  }
+
+  .amika-body { max-width: 1100px; margin: 0 auto; padding: 72px 64px; }
+
+  .amika-star-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 64px;
+  }
+  .amika-star-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 28px;
+    backdrop-filter: blur(10px);
+  }
+  .amika-star-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 900; color: rgba(247,201,72,0.2);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .amika-star-heading {
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--amika-yellow); margin-bottom: 10px;
+  }
+  .amika-star-text { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.65); }
+  .amika-star-text strong { color: white; font-weight: 600; }
+
+  .amika-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: white; margin-bottom: 24px;
+  }
+  .amika-section-title span { color: var(--amika-yellow); }
+  .amika-section-title em { font-style: italic; color: var(--amika-pink); }
+
+  .messaging-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px;
+  }
+  .messaging-card {
+    border-radius: 12px; padding: 24px;
+  }
+  .mc1 { background: linear-gradient(135deg, var(--amika-yellow), #F0A500); }
+  .mc2 { background: linear-gradient(135deg, var(--amika-pink), #C04060); }
+  .mc3 { background: linear-gradient(135deg, var(--amika-teal), #1A8A84); }
+  .messaging-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: rgba(0,0,0,0.7); margin-bottom: 8px; }
+  .mc2 h4, .mc3 h4 { color: white; }
+  .messaging-card p { font-size: 0.8rem; line-height: 1.6; color: rgba(0,0,0,0.6); }
+  .mc2 p, .mc3 p { color: rgba(255,255,255,0.8); }
+
+  .journey-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 48px;
+    background: rgba(255,255,255,0.04); border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .journey-step {
+    padding: 24px 20px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .journey-step:last-child { border-right: none; }
+  .journey-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    margin-bottom: 8px; line-height: 1;
+  }
+  .journey-step:nth-child(1) .journey-num { color: var(--amika-yellow); }
+  .journey-step:nth-child(2) .journey-num { color: var(--amika-pink); }
+  .journey-step:nth-child(3) .journey-num { color: var(--amika-teal); }
+  .journey-step:nth-child(4) .journey-num { color: rgba(255,255,255,0.4); }
+  .journey-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: white; margin-bottom: 8px; }
+  .journey-desc { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  .influencer-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px;
+  }
+  .influencer-card {
+    border-radius: 12px; padding: 24px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .influencer-handle {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .influencer-card:nth-child(1) .influencer-handle { color: var(--amika-yellow); }
+  .influencer-card:nth-child(2) .influencer-handle { color: var(--amika-pink); }
+  .influencer-card:nth-child(3) .influencer-handle { color: var(--amika-teal); }
+  .influencer-focus { font-size: 0.8rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+  .influencer-stat { font-size: 0.68rem; color: rgba(255,255,255,0.3); margin-top: 8px; font-weight: 600; letter-spacing: 0.08em; }
+
+  .amika-hook-box {
+    border-radius: 16px; padding: 40px; margin-bottom: 48px; text-align: center;
+    background: linear-gradient(135deg, rgba(247,201,72,0.15), rgba(44,186,180,0.15));
+    border: 1px solid rgba(247,201,72,0.2);
+  }
+  .amika-hook-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; font-weight: 700; }
+  .amika-hook-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-style: italic; color: white; line-height: 1.4; max-width: 680px; margin: 0 auto;
+  }
+
+  /* ══════════════════════════════════════
+     ETHIQUE PAGE
+  ══════════════════════════════════════ */
+  #ethique {
+    background: #F5F0E8;
+  }
+  .ethique-hero {
+    padding: 120px 64px 80px;
+    background: #2F3B2A; position: relative; overflow: hidden;
+  }
+  .ethique-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 80% 50%, rgba(196,168,130,0.2), transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4A882' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .ethique-hero-content { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .ethique-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ethique-kraft); font-weight: 600; margin-bottom: 16px;
+  }
+  .ethique-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700; color: white; line-height: 1.1; margin-bottom: 20px;
+  }
+  .ethique-title em { font-style: italic; color: var(--ethique-kraft); }
+  .ethique-hero-text {
+    font-size: 1rem; color: rgba(255,255,255,0.65); max-width: 520px; line-height: 1.7;
+  }
+
+  .ethique-body { max-width: 1100px; margin: 0 auto; padding: 72px 64px; }
+
+  .ethique-star-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 64px;
+  }
+  .ethique-star-card {
+    background: white; border-radius: 16px; padding: 28px;
+    border-left: 4px solid var(--ethique-green);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  }
+  .ethique-star-letter {
+    font-family: 'Lora', serif;
+    font-size: 2.8rem; font-weight: 700; color: rgba(107,143,94,0.15);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .ethique-star-heading {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ethique-green); margin-bottom: 10px;
+  }
+  .ethique-star-text { font-size: 0.85rem; line-height: 1.7; color: #666; }
+  .ethique-star-text strong { color: var(--charcoal); font-weight: 600; }
+
+  .ethique-section-title {
+    font-family: 'Lora', serif;
+    font-size: 1.5rem; font-weight: 600; color: #2F3B2A; margin-bottom: 24px;
+  }
+  .ethique-section-title em { font-style: italic; color: var(--ethique-green); }
+
+  .before-after {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 48px;
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  }
+  .before-panel {
+    padding: 32px; background: #E8E8E8;
+  }
+  .after-panel {
+    padding: 32px; background: #2F3B2A;
+  }
+  .panel-label {
+    font-size: 0.65rem; font-weight: 800; letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .before-panel .panel-label { color: #999; }
+  .after-panel .panel-label { color: var(--ethique-kraft); }
+  .panel-bar-row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .boring-bar {
+    width: 60px; height: 40px; background: #ccc;
+    border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  }
+  .boring-bar-text { font-size: 0.4rem; color: #888; font-weight: 700; text-transform: uppercase; }
+  .boring-desc { font-size: 0.78rem; color: #999; font-style: italic; line-height: 1.4; }
+  .cool-bar {
+    width: 70px; height: 48px; background: linear-gradient(135deg, var(--ethique-green), var(--ethique-sage));
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 3px 3px 0 var(--ethique-kraft);
+  }
+  .cool-bar-text { font-size: 0.42rem; color: white; font-weight: 900; text-transform: uppercase; text-align: center; padding: 0 6px; line-height: 1.3; }
+  .cool-desc { font-size: 0.82rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .after-panel .panel-label { color: var(--ethique-kraft); }
+  .cool-highlight { color: white; font-weight: 600; }
+
+  .tiktok-series {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 48px;
+  }
+  .tiktok-card {
+    background: white; border-radius: 14px;
+    overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .tiktok-header {
+    padding: 16px 20px 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tiktok-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--ethique-green); color: white;
+    font-size: 0.72rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tiktok-part {
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ethique-green); font-weight: 700;
+  }
+  .tiktok-body { padding: 14px 20px 20px; }
+  .tiktok-title {
+    font-family: 'Lora', serif;
+    font-size: 1rem; font-weight: 600; margin-bottom: 8px; color: #2F3B2A;
+  }
+  .tiktok-hook {
+    font-size: 0.78rem; color: #777; line-height: 1.6; margin-bottom: 12px;
+  }
+  .tiktok-hook em { font-style: italic; color: var(--ethique-green); }
+  .tiktok-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tiktok-tag {
+    font-size: 0.6rem; font-weight: 700; padding: 3px 8px;
+    background: rgba(107,143,94,0.1); color: var(--ethique-green);
+    border-radius: 20px; letter-spacing: 0.05em;
+  }
+
+  .cheatsheet {
+    background: #2F3B2A; border-radius: 16px; padding: 40px; margin-bottom: 48px;
+  }
+  .cheatsheet-title {
+    font-family: 'Lora', serif;
+    font-size: 1.2rem; font-weight: 600; color: white; margin-bottom: 28px;
+    text-align: center;
+  }
+  .cheatsheet-title em { font-style: italic; color: var(--ethique-kraft); }
+  .steps-visual {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  }
+  .step-visual {
+    padding: 20px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .step-visual:last-child { border-right: none; }
+  .step-icon {
+    width: 56px; height: 56px; margin: 0 auto 14px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .si1 { background: rgba(196,168,130,0.2); }
+  .si2 { background: rgba(168,184,154,0.2); }
+  .si3 { background: rgba(107,143,94,0.2); }
+  .step-num { font-size: 0.6rem; color: var(--ethique-kraft); letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+  .step-desc { font-size: 0.78rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+  .step-desc strong { color: white; }
+
+  .endcap-mockup {
+    background: white; border-radius: 16px; padding: 36px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+  }
+  .endcap-visual {
+    background: linear-gradient(180deg, #2F3B2A 0%, #1a2218 100%);
+    border-radius: 12px; padding: 24px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    min-height: 280px; justify-content: center;
+  }
+  .endcap-sign {
+    background: var(--ethique-kraft); border-radius: 8px; padding: 12px 20px;
+    text-align: center; width: 100%;
+  }
+  .endcap-sign-title { font-family: 'Lora', serif; font-size: 1rem; font-weight: 700; color: #2F3B2A; }
+  .endcap-sign-sub { font-size: 0.65rem; color: rgba(47,59,42,0.7); margin-top: 2px; }
+  .endcap-shelf {
+    display: flex; gap: 8px; justify-content: center; align-items: flex-end;
+    width: 100%;
+  }
+  .shelf-product {
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  }
+  .sp1, .sp2, .sp3 {
+    width: 36px; height: 52px;
+    font-size: 0.35rem; font-weight: 900; color: white; text-transform: uppercase; text-align: center; padding: 0 3px; line-height: 1.3;
+  }
+  .sp1 { background: var(--ethique-green); }
+  .sp2 { background: var(--ethique-sage); color: #2F3B2A; height: 60px; }
+  .sp3 { background: var(--ethique-kraft); color: #2F3B2A; }
+  .endcap-floor {
+    height: 8px; background: rgba(255,255,255,0.15); width: 100%; border-radius: 4px;
+  }
+  .endcap-desc h4 { font-family: 'Lora', serif; font-size: 1.1rem; font-weight: 600; color: #2F3B2A; margin-bottom: 12px; }
+  .endcap-desc ul { list-style: none; }
+  .endcap-desc ul li {
+    font-size: 0.82rem; color: #666; padding: 7px 0;
+    border-bottom: 1px solid #f0f0f0; display: flex; gap: 10px;
+  }
+  .endcap-desc ul li::before { content: '→'; color: var(--ethique-green); font-weight: 700; }
+
+  .ethique-hook-box {
+    background: linear-gradient(135deg, #2F3B2A, #4A5E44);
+    border-radius: 16px; padding: 40px; text-align: center;
+  }
+  .ethique-hook-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ethique-kraft); margin-bottom: 14px; font-weight: 700; }
+  .ethique-hook-quote {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-style: italic; color: white; line-height: 1.4;
+  }
+
+  /* ─── UTILITIES ─── */
+  .spacer-lg { height: 48px; }
+  .spacer-md { height: 32px; }
+  .spacer-sm { height: 16px; }
+
+  @media (max-width: 900px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
+    .hero-visual { display: none; }
+    .projects-section { padding: 0 24px 80px; }
+    .star-grid, .amika-star-grid, .ethique-star-grid { grid-template-columns: 1fr; }
+    .research-grid, .messaging-cards, .influencer-grid, .tiktok-series { grid-template-columns: 1fr; }
+    .journey-steps { grid-template-columns: 1fr 1fr; }
+    .audience-compare, .visual-strategy, .before-after, .endcap-mockup { grid-template-columns: 1fr; }
+    .steps-visual { grid-template-columns: 1fr; }
+    nav { padding: 16px 24px; }
+    .byoma-body, .amika-body, .ethique-body { padding: 48px 24px; }
+    .byoma-hero, .amika-hero, .ethique-hero { padding: 100px 24px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAV -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')" style="text-decoration:none; cursor:pointer;">
+    Nawal <span>Sarwar</span>
+  </a>
+  <button class="nav-back" id="navBack" onclick="showPage('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    All Projects
+  </button>
+</nav>
+
+<!-- ══ HOME PAGE ══ -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Brand Marketing Portfolio · Bansk Beauty</p>
+      <h1 class="hero-title">Strategy.<br>Story.<br><em>Impact.</em></h1>
+      <p class="hero-sub">Three campaign concepts demonstrating market insight, brand fluency, and consumer-first thinking - crafted for the Bansk Beauty family.</p>
+      <button class="hero-cta" onclick="document.querySelector('.projects-section').scrollIntoView({behavior:'smooth'})">
+        Explore Projects ↓
+      </button>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-swatch swatch-byoma">BYOMA</div>
+      <div class="hero-swatch swatch-amika">amika</div>
+      <div class="hero-swatch swatch-ethique">Ethique</div>
+    </div>
+  </div>
+
+  <div class="projects-section">
+    <p class="section-label">Portfolio Projects</p>
+    <div class="divider"></div>
+
+    <div class="projects-grid">
+      <!-- BYOMA Card -->
+      <div class="project-card card-byoma" onclick="showPage('byoma')">
+        <div class="card-visual">
+          <div class="card-byoma-bottle">
+            <div class="bottle-label">BYOMA<br>BODY</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <p class="card-number">01</p>
+          <h2 class="card-title">BYOMA Body Care Launch</h2>
+          <p class="card-sub">A new category GTM strategy extending BYOMA's barrier-repair science from face to full body - targeting $4.2B in untapped market.</p>
+          <div class="card-tags">
+            <span class="tag tag-byoma">Product Launch</span>
+            <span class="tag tag-byoma">GTM Strategy</span>
+            <span class="tag tag-byoma">Retail</span>
+          </div>
+          <div class="card-arrow">View Case Study →</div>
+        </div>
+      </div>
+
+      <!-- AMIKA Card -->
+      <div class="project-card card-amika" onclick="showPage('amika')">
+        <div class="card-visual">
+          <div class="wavy-bg"></div>
+          <div class="amika-bottles">
+            <div class="amika-bottle ab1"></div>
+            <div class="amika-bottle ab2"></div>
+            <div class="amika-bottle ab3"></div>
+          </div>
+        </div>
+        <div class="card-content">
+          <p class="card-number">02</p>
+          <h2 class="card-title">amika Refill Revolution</h2>
+          <p class="card-sub">A 360° sustainability campaign launching refill stations at Sephora - making eco-conscious haircare feel like a luxury ritual, not a compromise.</p>
+          <div class="card-tags">
+            <span class="tag tag-amika">360° Campaign</span>
+            <span class="tag tag-amika">Retail Exp.</span>
+            <span class="tag tag-amika">Sustainability</span>
+          </div>
+          <div class="card-arrow">View Case Study →</div>
+        </div>
+      </div>
+
+      <!-- ETHIQUE Card -->
+      <div class="project-card card-ethique" onclick="showPage('ethique')">
+        <div class="card-visual">
+          <div class="ethique-bar">
+            <div class="ethique-bar-label">ETHIQUE<br>SOLID</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <p class="card-number">03</p>
+          <h2 class="card-title">Ethique Re-imagined</h2>
+          <p class="card-sub">Repositioning Ethique's solid bars from "eco-niche" to Gen-Z must-have - with a TikTok-first strategy and a Ulta endcap that stops traffic.</p>
+          <div class="card-tags">
+            <span class="tag tag-ethique">Rebrand</span>
+            <span class="tag tag-ethique">TikTok Strategy</span>
+            <span class="tag tag-ethique">Gen-Z</span>
+          </div>
+          <div class="card-arrow">View Case Study →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-footer">
+    <div class="footer-name">Nawal Sarwar - Brand Marketing</div>
+    <div class="footer-contact">Portfolio for Bansk Beauty </div>
+  </div>
+</div>
+
+<!-- ══ BYOMA PAGE ══ -->
+<div id="byoma" class="page">
+  <div class="byoma-hero">
+    <div class="byoma-hero-content">
+      <p class="byoma-eyebrow">Project 01 - New Category Launch</p>
+      <h1 class="byoma-title">BYOMA Body:<br>Barrier Science,<br>Head to Toe.</h1>
+      <p class="byoma-hook"><strong>The world's skin doesn't stop at the jawline.</strong> A full GTM strategy for BYOMA's first body care line — extending their cult science-first positioning into a $4.2B adjacent market.</p>
+    </div>
+  </div>
+
+  <div class="byoma-body">
+    <!-- STAR METHOD -->
+    <p class="section-label">The STAR Framework</p>
+    <div class="divider" style="background:#FF6B35;"></div>
+    <div class="star-grid">
+      <div class="star-card">
+        <div class="star-letter">S</div>
+        <div class="star-heading">Situation</div>
+        <p class="star-text">The body care market is <strong>projected to reach $25B by 2027</strong>, yet affordable, science-backed barrier-repair options remain virtually nonexistent. Consumers who love BYOMA's face line are actively requesting a body extension - creating an organic pull signal before launch.</p>
+      </div>
+      <div class="star-card">
+        <div class="star-letter">T</div>
+        <div class="star-heading">Task</div>
+        <p class="star-text">Create a full launch plan for <strong>BYOMA Body</strong>: a barrier-building body wash, lotion, and scrub line — maintaining the brand's signature clinical aesthetic while expanding its retail footprint at Target and Ulta.</p>
+      </div>
+      <div class="star-card">
+        <div class="star-letter">A</div>
+        <div class="star-heading">Action</div>
+        <p class="star-text">Researched the "skinification" trend in body care, <strong>mapped BYOMA's audience vs. competitor Nécessaire</strong>, developed a visual identity system for the body line, drafted the 6-month retail + social calendar, and identified the retail hook.</p>
+      </div>
+      <div class="star-card">
+        <div class="star-letter">R</div>
+        <div class="star-heading">Result</div>
+        <p class="star-text">A comprehensive, <strong>retail-ready GTM strategy</strong> covering market research, audience segmentation, visual packaging direction, and an ownable one-line brand hook — pitched as if presenting to the BYOMA product team.</p>
+      </div>
+    </div>
+
+    <!-- MARKET RESEARCH -->
+    <div class="byoma-section-title">Market <span>Research</span></div>
+    <div class="research-grid">
+      <div class="research-stat">
+        <div class="stat-number">$4.2B</div>
+        <div class="stat-label">Global "skinification" body care market, growing 12% YoY</div>
+      </div>
+      <div class="research-stat">
+        <div class="stat-number">78%</div>
+        <div class="stat-label">Gen-Z consumers who use the same ingredient logic for body as face (Mintel, 2024)</div>
+      </div>
+      <div class="research-stat">
+        <div class="stat-number">3x</div>
+        <div class="stat-label">Higher search volume for "barrier repair body wash" vs. 2021 - zero affordable options own that space</div>
+      </div>
+    </div>
+
+    <!-- AUDIENCE -->
+    <div class="byoma-section-title">Target <span>Audience</span></div>
+    <div class="audience-compare">
+      <div class="audience-card">
+        <div class="audience-brand">BYOMA Girl</div>
+        <div class="audience-title">The Science-Curious Shopper</div>
+        <ul class="audience-list">
+          <li>Age 18–28, shops at Target + Ulta</li>
+          <li>Reads INCI lists, follows @dermtwt</li>
+          <li>Budget-conscious but ingredient-savvy</li>
+          <li>Trusts the orange square before the brand name</li>
+          <li>Values access over aspiration</li>
+        </ul>
+      </div>
+      <div class="audience-card">
+        <div class="audience-brand" style="color:#888;">vs. Nécessaire Customer</div>
+        <div class="audience-title">The Wellness-Luxury Buyer</div>
+        <ul class="audience-list">
+          <li>Age 28–40, shops at Sephora + direct</li>
+          <li>Pays $40+ for a body serum willingly</li>
+          <li>Aspiration-driven; packaging = identity signal</li>
+          <li>Intimidating price point for Gen-Z</li>
+          <li>Gap BYOMA can fill at $12–$18</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HOOK -->
+    <div class="hook-box">
+      <div class="hook-label">The Retail Hook - One Sentence to Win at Target</div>
+      <div class="hook-text">"Your body has a skin barrier too. Now you can fix it for $14."</div>
+    </div>
+
+    <!-- VISUAL STRATEGY -->
+    <div class="byoma-section-title">Visual <span>Strategy</span></div>
+    <div class="visual-strategy">
+      <div class="bottle-mockup">
+        <div class="mockup-bottle">
+          <div class="bottle-shape">
+            <div class="bottle-label-small">BYOMA<br>FACE</div>
+          </div>
+          <div class="bottle-caption">30ml · $12</div>
+        </div>
+        <div class="arrow-between">→</div>
+        <div class="mockup-bottle">
+          <div class="bottle-shape-big">
+            <div class="bottle-label-small">BYOMA<br>BODY<br>WASH</div>
+          </div>
+          <div class="bottle-caption">400ml · $14</div>
+        </div>
+      </div>
+      <div class="visual-notes">
+        <h4>Design Translation Rules</h4>
+        <ul>
+          <li>Square bottle silhouette scales up - body line uses the same iconic squircle shape, just 6× volume</li>
+          <li>Neon orange (#FF6B35) remains the hero color for instant shelf recognition</li>
+          <li>Clinical white + cream label replicated from face SKUs - same ingredient call-outs ("Tri-Cinordic Complex™")</li>
+          <li>Refillable inner pouch (kraft paper sleeve) = planet-aware differentiator vs. Nécessaire's single-use glass</li>
+          <li>All typography: Montserrat Bold CAPS - zero compromise on brand voice</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ AMIKA PAGE ══ -->
+<div id="amika" class="page">
+  <div class="amika-hero">
+    <div class="amika-hero-pattern"></div>
+    <div class="amika-wavy"></div>
+    <div class="amika-hero-content">
+      <p class="amika-eyebrow">Project 02 — 360° Campaign</p>
+      <h1 class="amika-title">The amika<br><em>Refill Revolution.</em></h1>
+      <p class="amika-hook-text">A full-circle sustainability campaign launching Refill Stations at Sephora - making the act of refilling feel as luxurious as the first purchase.</p>
+    </div>
+  </div>
+
+  <div class="amika-body">
+    <!-- STAR METHOD -->
+    <p class="section-label" style="color:rgba(255,255,255,0.4);">The STAR Framework</p>
+    <div class="divider" style="background:var(--amika-yellow);"></div>
+    <div class="amika-star-grid">
+      <div class="amika-star-card">
+        <div class="amika-star-letter">S</div>
+        <div class="amika-star-heading">Situation</div>
+        <p class="amika-star-text">amika is a certified B Corp and sustainability leader - yet its refill story <strong>lives in brand decks, not in-store experiences</strong>. 87% of Sephora shoppers say they'd participate in a refill program if it felt "premium." No prestige haircare brand owns this space yet.</p>
+      </div>
+      <div class="amika-star-card">
+        <div class="amika-star-letter">T</div>
+        <div class="amika-star-heading">Task</div>
+        <p class="amika-star-text">Design a <strong>pilot Refill Station program for 12 Sephora flagship locations</strong>, complete with in-store experience design, digital reward integration, and an influencer launch strategy targeting eco-conscious consumers.</p>
+      </div>
+      <div class="amika-star-card">
+        <div class="amika-star-letter">A</div>
+        <div class="amika-star-heading">Action</div>
+        <p class="amika-star-text">Developed three messaging pillars, mapped the full customer journey from TikTok discovery to in-store refill, designed the amika app "Plastic Saved" tracker concept, and <strong>identified three green-fluencer partners</strong> with authentic sustainability audiences.</p>
+      </div>
+      <div class="amika-star-card">
+        <div class="amika-star-letter">R</div>
+        <div class="amika-star-heading">Result</div>
+        <p class="amika-star-text">A <strong>360° campaign blueprint</strong> ready for a Sephora pitch - covering in-store signage direction, digital integration specs, social proof strategy, and a seasonal gifting set to drive trial during launch.</p>
+      </div>
+    </div>
+
+    <!-- MESSAGING -->
+    <div class="amika-section-title">Messaging <span>Pillars</span></div>
+    <div class="messaging-cards">
+      <div class="messaging-card mc1">
+        <h4>Make It a Ritual</h4>
+        <p>"Your routine. Reimagined. Refilling isn't errand energy — it's the new Sunday Reset."</p>
+      </div>
+      <div class="messaging-card mc2">
+        <h4>Make It Personal</h4>
+        <p>"Every bottle you refill = a tree planted in your name. Track your impact in the app."</p>
+      </div>
+      <div class="messaging-card mc3">
+        <h4>Make It Social</h4>
+        <p>"Show your stack. The refill bar is the new shelfie moment. #amikaRefills"</p>
+      </div>
+    </div>
+
+    <!-- CUSTOMER JOURNEY -->
+    <div class="amika-section-title"><em>In-Store</em> Customer Journey</div>
+    <div class="journey-steps">
+      <div class="journey-step">
+        <div class="journey-num">01</div>
+        <div class="journey-title">Discovery</div>
+        <div class="journey-desc">Floor decal trail + wavy neon signage at store entrance. "THE REFILL BAR →" in amika's signature maximalist type.</div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-num">02</div>
+        <div class="journey-title">The Station</div>
+        <div class="journey-desc">Custom-fabricated chrome + warm wood fixture. Scent strips, product testers, and animated "Plastic Saved Today" counter display.</div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-num">03</div>
+        <div class="journey-title">Refill + Scan</div>
+        <div class="journey-desc">QR code links to amika app. Customer sees their personal plastic-saved total update in real time. Points added automatically.</div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-num">04</div>
+        <div class="journey-title">Share</div>
+        <div class="journey-desc">Photo moment: printed "I Refilled" sticker + AR filter triggered by Sephora WiFi - auto-sized for Stories.</div>
+      </div>
+    </div>
+
+    <!-- INFLUENCERS -->
+    <div class="amika-section-title">Green-fluencer <em>Partners</em></div>
+    <div class="influencer-grid">
+      <div class="influencer-card">
+        <div class="influencer-handle">@sustainably.vain</div>
+        <div class="influencer-focus">Beauty meets sustainability - authentic "eco-swaps" content with a fashion-forward POV. Known for luxury-sustainable crossover hauls.</div>
+        <div class="influencer-stat">680K · BEAUTY / ECO · HIGH AFFINITY</div>
+      </div>
+      <div class="influencer-card">
+        <div class="influencer-handle">@plasticfreefiona</div>
+        <div class="influencer-focus">Zero-waste educator who makes sustainable swaps feel aspirational, not preachy. High engagement from Sephora's core 24–32 demographic.</div>
+        <div class="influencer-stat">420K · LIFESTYLE · SEPHORA AUDIENCE</div>
+      </div>
+      <div class="influencer-card">
+        <div class="influencer-handle">@hairtalkwithzara</div>
+        <div class="influencer-focus">Haircare-first creator with a strong Sephora + salon audience. Bridges the "professional quality" and "planet-aware" narrative naturally.</div>
+        <div class="influencer-stat">1.1M · HAIRCARE · PRESTIGE SHOPPER</div>
+      </div>
+    </div>
+
+    <!-- HOOK -->
+    <div class="amika-hook-box">
+      <div class="amika-hook-label">Campaign Tagline</div>
+      <div class="amika-hook-quote">"Good hair. Better planet. Bring your bottle back."</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ ETHIQUE PAGE ══ -->
+<div id="ethique" class="page">
+  <div class="ethique-hero">
+    <div class="ethique-hero-content">
+      <p class="ethique-eyebrow">Project 03 - Competitive Rebrand</p>
+      <h1 class="ethique-title">Ethique:<br><em>The Bar That</em><br>Changes Everything.</h1>
+      <p class="ethique-hero-text">Repositioning solid shampoo bars from clinical and confusing to Gen-Z's most-coveted sustainable beauty ritual - with TikTok strategy and a Ulta endcap to match.</p>
+    </div>
+  </div>
+
+  <div class="ethique-body">
+    <!-- STAR METHOD -->
+    <p class="section-label">The STAR Framework</p>
+    <div class="divider" style="background:var(--ethique-green);"></div>
+    <div class="ethique-star-grid">
+      <div class="ethique-star-card">
+        <div class="ethique-star-letter">S</div>
+        <div class="ethique-star-heading">Situation</div>
+        <p class="ethique-star-text">Solid shampoo bars are the <strong>most sustainable hair format available</strong>, yet 63% of Gen-Z consumers say they've "never tried one" because they "don't know how." Ethique, the category leader, has a product story no one can hear over the visual noise.</p>
+      </div>
+      <div class="ethique-star-card">
+        <div class="ethique-star-letter">T</div>
+        <div class="ethique-star-heading">Task</div>
+        <p class="ethique-star-text">Reposition Ethique's solid bar range as a <strong>Gen-Z must-have</strong> - removing education barriers, updating the visual identity for Ulta retail, and designing a TikTok content series that makes "how to use a bar" go viral.</p>
+      </div>
+      <div class="ethique-star-card">
+        <div class="ethique-star-letter">A</div>
+        <div class="ethique-star-heading">Action</div>
+        <p class="ethique-star-text">Created the before/after market landscape analysis, developed a 3-part TikTok series with specific hooks and hashtag strategy, designed the <strong>Ulta endcap concept</strong>, and built a visual "Solid Bar Cheat Sheet" to solve the #1 consumer barrier.</p>
+      </div>
+      <div class="ethique-star-card">
+        <div class="ethique-star-letter">R</div>
+        <div class="ethique-star-heading">Result</div>
+        <p class="ethique-star-text">A <strong>complete rebrand activation kit</strong> - retail-ready endcap, TikTok campaign brief, and consumer education tool - that positions Ethique as the first solid bar brand to win with Gen-Z at mass prestige retail.</p>
+      </div>
+    </div>
+
+    <!-- BEFORE / AFTER -->
+    <div class="ethique-section-title">The Before & <em>After</em></div>
+    <div class="before-after">
+      <div class="before-panel">
+        <div class="panel-label">Before — The Market Today</div>
+        <div class="panel-bar-row">
+          <div class="boring-bar"><div class="boring-bar-text">Bar</div></div>
+          <div class="boring-desc">Clinical white packaging. No personality. Confusing shelf placement next to traditional soap. No education on HOW to use it.</div>
+        </div>
+        <ul style="list-style:none; margin-top:16px;">
+          <li style="font-size:0.78rem; color:#999; padding:6px 0; border-bottom:1px solid #ddd;">❌ Hidden on bottom shelf - "eco niche" label</li>
+          <li style="font-size:0.78rem; color:#999; padding:6px 0; border-bottom:1px solid #ddd;">❌ No TikTok presence or virality</li>
+          <li style="font-size:0.78rem; color:#999; padding:6px 0; border-bottom:1px solid #ddd;">❌ Lathering fear = conversion killer</li>
+          <li style="font-size:0.78rem; color:#999; padding:6px 0;">❌ "Looks like soap. Feels like a compromise."</li>
+        </ul>
+      </div>
+      <div class="after-panel">
+        <div class="panel-label">After — The Ethique Vision</div>
+        <div class="panel-bar-row">
+          <div class="cool-bar"><div class="cool-bar-text">ethique SOLID RITUAL</div></div>
+          <div class="cool-desc"><span class="cool-highlight">Earth-toned kraft packaging</span> with vibrant illustrated botanicals. Endcap placement. QR to TikTok tutorial.</div>
+        </div>
+        <ul style="list-style:none; margin-top:16px;">
+          <li style="font-size:0.78rem; color:rgba(255,255,255,0.65); padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08);">✓ Endcap feature at Ulta - eye-level, Gen-Z section</li>
+          <li style="font-size:0.78rem; color:rgba(255,255,255,0.65); padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08);">✓ 3-part TikTok series - demystifies the ritual</li>
+          <li style="font-size:0.78rem; color:rgba(255,255,255,0.65); padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08);">✓ "Plastic-Free Flex" - cultural identity peg</li>
+          <li style="font-size:0.78rem; color:rgba(255,255,255,0.65); padding:6px 0;">✓ "Looks like art. Lathers like a dream."</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TIKTOK SERIES -->
+    <div class="ethique-section-title">TikTok Content <em>Series</em></div>
+    <div class="tiktok-series">
+      <div class="tiktok-card">
+        <div class="tiktok-header">
+          <div class="tiktok-num">1</div>
+          <div class="tiktok-part">Part One · Hook</div>
+        </div>
+        <div class="tiktok-body">
+          <div class="tiktok-title">"POV: You've Been Washing Your Hair Wrong"</div>
+          <p class="tiktok-hook">Creator opens with a messy lather fail using a drugstore shampoo bar. Cut to: <em>the Ethique method</em>. Satisfying foam, healthy hair reveal. Hook drives curiosity, not shame.</p>
+          <div class="tiktok-tags">
+            <span class="tiktok-tag">#solidshampoo</span>
+            <span class="tiktok-tag">#haircare</span>
+            <span class="tiktok-tag">#plasticfree</span>
+          </div>
+        </div>
+      </div>
+      <div class="tiktok-card">
+        <div class="tiktok-header">
+          <div class="tiktok-num">2</div>
+          <div class="tiktok-part">Part Two · Education</div>
+        </div>
+        <div class="tiktok-body">
+          <div class="tiktok-title">"The 3-Step Ritual You Never Knew You Needed"</div>
+          <p class="tiktok-hook">Text-on-screen "cheat sheet" format showing wet bar → scalp massage → rinse. Satisfying ASMR audio + <em>eco-flex moment</em>: holds up empty plastic bottle vs. the bar. "One bar = 3 bottles saved."</p>
+          <div class="tiktok-tags">
+            <span class="tiktok-tag">#greenbeauty</span>
+            <span class="tiktok-tag">#ethique</span>
+            <span class="tiktok-tag">#tutorial</span>
+          </div>
+        </div>
+      </div>
+      <div class="tiktok-card">
+        <div class="tiktok-header">
+          <div class="tiktok-num">3</div>
+          <div class="tiktok-part">Part Three · Community</div>
+        </div>
+        <div class="tiktok-body">
+          <div class="tiktok-title">"I Switched for 30 Days - Here's What Happened"</div>
+          <p class="tiktok-hook">Creator documents month-long transition with hair check-ins. Final video: <em>"I threw away my last plastic bottle."</em> Duet + stitch bait: "Show me yours." UGC flywheel activated.</p>
+          <div class="tiktok-tags">
+            <span class="tiktok-tag">#30daychallenge</span>
+            <span class="tiktok-tag">#zerowaste</span>
+            <span class="tiktok-tag">#ethique</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEAT SHEET -->
+    <div class="ethique-section-title">The Solid Bar <em>Cheat Sheet</em></div>
+    <div class="cheatsheet">
+      <div class="cheatsheet-title">3-Step Visual Guide - <em>For TikTok & Packaging</em></div>
+      <div class="steps-visual">
+        <div class="step-visual">
+          <div class="step-icon si1">💧</div>
+          <div class="step-num">Step 01</div>
+          <p class="step-desc"><strong>Wet the bar + your hair.</strong> Run the bar under warm water for 5 seconds. Your hair should be fully saturated first.</p>
+        </div>
+        <div class="step-visual">
+          <div class="step-icon si2">🌀</div>
+          <div class="step-num">Step 02</div>
+          <p class="step-desc"><strong>Lather at the scalp.</strong> Swipe the bar directly along your scalp 3–4 times, then massage with fingertips. The foam builds fast.</p>
+        </div>
+        <div class="step-visual">
+          <div class="step-icon si3">✨</div>
+          <div class="step-num">Step 03</div>
+          <p class="step-desc"><strong>Rinse thoroughly.</strong> Use cool water for shine. Store bar on a dry soap dish between uses - <strong>one bar = up to 3 months of washes.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENDCAP -->
+    <div class="ethique-section-title">Ulta <em>Endcap</em> Concept</div>
+    <div class="endcap-mockup">
+      <div class="endcap-visual">
+        <div class="endcap-sign">
+          <div class="endcap-sign-title">THE SOLID RITUAL</div>
+          <div class="endcap-sign-sub">Plastic-Free · Ethique · Shop The Range</div>
+        </div>
+        <div class="endcap-shelf">
+          <div class="shelf-product sp1">Shampoo Bar</div>
+          <div class="shelf-product sp2">Condition Bar</div>
+          <div class="shelf-product sp3">Scalp Bar</div>
+        </div>
+        <div style="font-size:0.6rem; color:rgba(255,255,255,0.3); text-align:center; letter-spacing:0.1em;">QR CODE → TIKTOK TUTORIAL</div>
+        <div class="endcap-floor"></div>
+      </div>
+      <div class="endcap-desc">
+        <h4>Endcap Design Brief</h4>
+        <ul>
+          <li>Kraft paper texture backing - natural, premium, unmistakably Ethique</li>
+          <li>Sage green shelf risers lift bars to eye-level for Gen-Z shopper height</li>
+          <li>QR code panel: scan to unlock TikTok tutorial + 20% first-time offer</li>
+          <li>"1 Bar = 3 Bottles Saved" counter display updates daily (partner with Ulta POS)</li>
+          <li>Placard copy uses Lora serif - approachable, editorial, not clinical</li>
+          <li>Positioned: beauty innovations aisle, adjacent to K-beauty routine sets</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="spacer-lg"></div>
+
+    <!-- HOOK -->
+    <div class="ethique-hook-box">
+      <div class="ethique-hook-label">Campaign Tagline</div>
+      <div class="ethique-hook-quote">"Making plastic-free the global standard - one beautiful bar at a time."</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const back = document.getElementById('navBack');
+    if (id === 'home') {
+      back.classList.remove('visible');
+    } else {
+      back.classList.add('visible');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
